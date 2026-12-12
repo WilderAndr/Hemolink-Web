@@ -1,0 +1,108 @@
+[
+  {
+    "ContainingType": "HemolinkWeb.Controllers.Api.AuthController",
+    "Method": "Registro",
+    "RelativePath": "api/auth/registro",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "HemolinkWeb.Controllers.Api.AuthController\u002BRegistroDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HemolinkWeb.Controllers.Api.AuthController",
+    "Method": "Verificar",
+    "RelativePath": "api/auth/verificar",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "HemolinkWeb.Controllers.Api.AuthController\u002BVerificarDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HemolinkWeb.Controllers.Api.DonacionesController",
+    "Method": "Registrar",
+    "RelativePath": "api/donaciones",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "HemolinkWeb.Controllers.Api.DonacionesController\u002BDonacionDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HemolinkWeb.Controllers.Api.DonantesController",
+    "Method": "CrearPerfil",
+    "RelativePath": "api/donantes/perfil",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "HemolinkWeb.Controllers.Api.DonantesController\u002BPerfilDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HemolinkWeb.Controllers.Api.MatchingController",
+    "Method": "Buscar",
+    "RelativePath": "api/matching/{solicitudId}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "solicitudId",
+        "Type": "System.Guid",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HemolinkWeb.Controllers.Api.SolicitudesController",
+    "Method": "Crear",
+    "RelativePath": "api/solicitudes",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "HemolinkWeb.Controllers.Api.SolicitudesController\u002BSolicitudDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "HemolinkWeb.Controllers.Api.SolicitudesController",
+    "Method": "Listar",
+    "RelativePath": "api/solicitudes",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  }
+]

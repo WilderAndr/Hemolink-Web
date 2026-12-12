@@ -1,0 +1,17 @@
+﻿@model List<HemolinkWeb.Models.Solicitud>
+<h2>Solicitudes</h2>
+<table class="table table-striped">
+    <thead><tr><th>Tipo</th><th>Unidades</th><th>Urgencia</th><th>Estado</th><th>Fecha</th></tr></thead>
+    <tbody>
+        @foreach (var s in Model)
+        {
+            <tr>
+                <td>@s.TipoRequerido</td>
+                <td>@s.UnidadesCubiertas / @s.UnidadesRequeridas</td>
+                <td>@s.Urgencia</td>
+                <td>@s.Estado</td>
+                <td>@s.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+            </tr>
+        }
+    </tbody>
+</table>

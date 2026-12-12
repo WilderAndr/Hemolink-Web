@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Registrar solicitud";
+}
+
+<div class="container mt-4">
+    <h2>Registrar solicitud de sangre</h2>
+    <div class="row mt-4">
+        <div class="col-md-6">
+            <div class="mb-3">
+                <label>Tipo de sangre requerido</label>
+                <select class="form-select">
+                    <option>A-</option>
+                    <option>O+</option>
+                    <option>O-</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label>Unidades</label>
+                <input type="number" class="form-control" value="4" />
+            </div>
+            <div class="mb-3">
+                <label>Centro médico</label>
+                <select class="form-select"><option>Hospital Central de Lima</option></select>
+            </div>
+            <div class="mb-3">
+                <label>Nivel de urgencia</label>
+                <div>
+                    <input type="radio" name="urgencia" /> Baja
+                    <input type="radio" name="urgencia" /> Media
+                    <input type="radio" name="urgencia" checked /> Crítica
+                </div>
+            </div>
+            <button class="btn btn-danger w-100">Registrar solicitud</button>
+        </div>
+        <div class="col-md-6">
+            <div class="card p-3 bg-light">
+                <h5>Vista previa de la alerta</h5>
+                <div class="alert alert-danger mt-2">URGENCIA CRÍTICA · prioridad máxima</div>
+                <p>Tipo: <strong>A-</strong></p>
+                <p>Unidades: <strong>4</strong></p>
+                <p>Centro: <strong>Hospital Central de Lima</strong></p>
+                <p>Estado inicial: <strong>En revisión</strong></p>
+            </div>
+        </div>
+    </div>
+</div>

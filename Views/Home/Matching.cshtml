@@ -1,0 +1,31 @@
+﻿<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<div class="container-fluid mt-4">
+    <h2>Solicitud #A-0231 · donantes compatibles</h2>
+    <div class="row mt-3">
+        <div class="col-md-6">
+            <table class="table table-hover">
+                <thead><tr><th>Donante</th><th>Tipo</th><th>Distancia</th><th>Estado</th></tr></thead>
+                <tbody>
+                    <tr><td>D-1042</td><td>O-</td><td>1.8 km</td><td><span class="badge bg-success">Elegible</span></td></tr>
+                    <tr><td>D-0877</td><td>A-</td><td>3.2 km</td><td><span class="badge bg-success">Elegible</span></td></tr>
+                    <tr><td>D-1310</td><td>A-</td><td>6.5 km</td><td><span class="badge bg-success">Elegible</span></td></tr>
+                </tbody>
+            </table>
+            <button class="btn btn-danger w-100 mt-3">Difundir alerta (push + SMS)</button>
+        </div>
+        <div class="col-md-6">
+            <div id="map" style="height: 350px; border-radius: 8px;"></div>
+        </div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    var map = L.map('map').setView([-12.0464, -77.0428], 12);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+    // Marcador del hospital
+    L.marker([-12.0464, -77.0428]).addTo(map).bindPopup('Hospital Central').openPopup();
+    // Círculos de distancia (5km, 10km, 20km)
+    L.circle([-12.0464, -77.0428], { radius: 5000, color: 'red', fill: false }).addTo(map);
+    L.circle([-12.0464, -77.0428], { radius: 10000, color: 'orange', fill: false }).addTo(map);
+</script>

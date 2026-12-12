@@ -1,0 +1,109 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Panel de Control</h2>
+    <div>
+        <span class="badge bg-success px-3 py-2 rounded-pill"><i class="bi bi-check-circle"></i> Sistema en línea</span>
+    </div>
+</div>
+
+<!-- Tarjetas de Estadísticas -->
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card h-100 bg-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <i class="bi bi-people-fill fs-1 text-primary"></i>
+                    <h2 class="stat-value mb-0">@ViewBag.TotalDonantes</h2>
+                </div>
+                <div class="stat-label">Donantes Activos</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card h-100 bg-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <i class="bi bi-droplet-fill fs-1 text-danger"></i>
+                    <h2 class="stat-value mb-0">@ViewBag.TotalSolicitudes</h2>
+                </div>
+                <div class="stat-label">Solicitudes Totales</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card h-100 bg-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <i class="bi bi-hospital fs-1 text-success"></i>
+                    <h2 class="stat-value mb-0">@ViewBag.TotalBancos</h2>
+                </div>
+                <div class="stat-label">Bancos Registrados</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card h-100 bg-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <i class="bi bi-clock-history fs-1 text-warning"></i>
+                    <h2 class="stat-value mb-0">1.2s</h2>
+                </div>
+                <div class="stat-label">Tiempo de Matching</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Tabla de Últimos Donantes -->
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-header bg-white border-0 py-3 d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold"><i class="bi bi-clock-history text-muted me-2"></i> Donantes Recientes</h5>
+        <a href="/Home/Donantes" class="btn btn-sm btn-outline-danger">Ver todos</a>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th class="ps-4">Nombre</th>
+                    <th>Teléfono</th>
+                    <th>Tipo Sangre</th>
+                    <th>Estado</th>
+                    <th class="text-end pe-4">Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (ViewBag.UltimosDonantes != null)
+                {
+                    foreach (var d in ViewBag.UltimosDonantes)
+                    {
+                        <tr>
+                            <td class="ps-4 fw-semibold">@d.Usuario?.Nombre</td>
+                            <td>@d.Usuario?.Telefono</td>
+                            <td><span class="badge bg-danger rounded-pill px-3">@d.TipoSangre</span></td>
+                            <td>
+                                @if (d.Elegible)
+                                {
+                                    <span class="text-success"><i class="bi bi-check-circle-fill"></i> Elegible</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted"><i class="bi bi-x-circle-fill"></i> No elegible</span>
+                                }
+                            </td>
+                            <td class="text-end pe-4">
+                                <button class="btn btn-sm btn-light"><i class="bi bi-eye"></i></button>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="5" class="text-center py-4 text-muted">No hay registros recientes</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

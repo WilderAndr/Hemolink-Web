@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Hemolink</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        /* Estilos personalizados para el menú lateral */
+        body {
+            background-color: #f4f6f8;
+        }
+
+        .sidebar {
+            height: 100vh;
+            width: 250px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background-color: #1a202c;
+            padding-top: 20px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+            .sidebar h4 {
+                color: white;
+                padding-left: 20px;
+                font-weight: bold;
+                margin-bottom: 30px;
+            }
+
+            .sidebar a {
+                padding: 12px 20px;
+                text-decoration: none;
+                font-size: 15px;
+                color: #a0aec0;
+                display: block;
+                transition: 0.3s;
+            }
+
+                .sidebar a:hover {
+                    color: white;
+                    background-color: #2d3748;
+                }
+
+                .sidebar a.active {
+                    background-color: #b91c1c; /* Rojo Hemolink */
+                    color: white;
+                    border-radius: 5px;
+                    margin: 0 10px;
+                }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            background-color: white;
+            min-height: 100vh;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 20px;
+            font-size: 12px;
+            color: #718096;
+            border-top: 1px solid #2d3748;
+        }
+    </style>
+</head>
+<body>
+    <!-- MENÚ LATERAL -->
+    <div class="sidebar">
+        <h4>● Hemolink</h4>
+        
+        <!-- Enlaces de navegación -->
+        <a href="/Home/RegistrarSolicitud" class="@(ViewContext.RouteData.Values["Action"]?.ToString() == "RegistrarSolicitud" ? "active" : "")">Nueva solicitud</a>
+        <a href="/Home/RevisionSolicitudes" class="@(ViewContext.RouteData.Values["Action"]?.ToString() == "RevisionSolicitudes" ? "active" : "")">Solicitudes en revisión</a>
+        <a href="/Home/Matching" class="@(ViewContext.RouteData.Values["Action"]?.ToString() == "Matching" ? "active" : "")">Matching (Donantes)</a>
+        <a href="/Home/Donantes">Donantes registrados</a>
+        <a href="/Home/Solicitudes">Historial de solicitudes</a>
+        
+        <!-- Nuevo enlace para el panel de administrador -->
+        <a href="/Home/Instituciones">Instituciones (Admin)</a>
+
+        <div class="sidebar-footer">
+            <strong>Banco de Sangre Central</strong><br />
+            Personal autorizado
+        </div>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL (Aquí se cargan tus vistas) -->
+    <div class="main-content">
+        @RenderBody()
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
